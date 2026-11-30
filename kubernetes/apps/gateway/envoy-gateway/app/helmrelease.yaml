@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: envoy-gateway
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: envoy-gateway
+    spec:
+      interval: 15m
+      ref:
+        tag: 1.10.0
+        digest: sha256:62fe8cca72a8770bb33900dd5c0990011ab98f2d6f4420c449ce44b1ca4eebe6
+      url: oci://docker.io/envoyproxy/gateway-helm
   interval: 1h
   values:
     global:

@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: rook-ceph
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: rook-ceph
+    spec:
+      interval: 15m
+      ref:
+        tag: 1.21.3
+        digest: sha256:ffc5eb1170123bcf9deea103b183cc1de49e0f11516e6e5aebfb356ee600b014
+      url: oci://ghcr.io/rook/rook-ceph
   interval: 1h
   values:
     image:

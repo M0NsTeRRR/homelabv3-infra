@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: victoria-logs-single
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: victoria-logs-single
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.13.14
+        digest: sha256:6e3f7c02490cf0b466fde00ce10ca4ab11bcfa4f349bc03285b827343b3fca0e
+      url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/VictoriaMetrics/helm-charts.*$"
   interval: 1h
   values:
     server:

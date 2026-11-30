@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: sonarr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: sonarr
+    spec:
+      interval: 15m
+      ref:
+        tag: 2.4.0
+        digest: sha256:a9ce4c83fc50c6db775f70e2216bcdccc5048b46ef2db79abb48237ba4f238d0
+      url: oci://ghcr.io/m0nsterrr/helm-charts/sonarr
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:

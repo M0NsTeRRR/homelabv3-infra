@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: openbao
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: openbao
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.30.8
+        digest: sha256:91ec229677b4b6bf14cbb45ddbb6a04dd15afd504459fca33f44646287269c66
+      url: oci://ghcr.io/openbao/charts/openbao
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/openbao/openbao-helm.*$"
   interval: 1h
   values:
     global:

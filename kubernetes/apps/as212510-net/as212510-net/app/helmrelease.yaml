@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: as212510-net
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: as212510-net
+    spec:
+      interval: 15m
+      ref:
+        tag: 4.2.1
+        digest: sha256:7a314fab5581f4f5a40ce07cf871971bd7edbe11413c15c223a4484584218a77
+      url: oci://ghcr.io/m0nsterrr/helm-charts/as212510-net
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:

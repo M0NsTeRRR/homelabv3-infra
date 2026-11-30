@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: grafana
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: grafana
+    spec:
+      interval: 15m
+      ref:
+        tag: 14.6.1
+        digest: sha256:a1a3896c27b60a6305df55738be8dafb338cc71c92286c96d7423985c3248a6a
+      url: oci://ghcr.io/grafana-community/helm-charts/grafana
   interval: 1h
   values:
     envFromSecret: "grafana-openbao"

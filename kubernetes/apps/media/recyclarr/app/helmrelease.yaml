@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: recyclarr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: recyclarr
+    spec:
+      interval: 15m
+      ref:
+        tag: 2.8.1
+        digest: sha256:113fb92d5380b9ca9b2a9885857eab4d8c7315ed6b0c055e91acdfff36216928
+      url: oci://ghcr.io/m0nsterrr/helm-charts/recyclarr
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     extraEnvFrom:

@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: bazarr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: bazarr
+    spec:
+      interval: 15m
+      ref:
+        tag: 2.5.0
+        digest: sha256:a4a8b2e363dc3baa0c3f2758043743c03e462c0babbe61995d9dd43d7aeeae9a
+      url: oci://ghcr.io/m0nsterrr/helm-charts/bazarr
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:

@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: joal
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: joal
+    spec:
+      interval: 15m
+      ref:
+        tag: 2.4.0
+        digest: sha256:874262a8161cc6fedeeb05a2125cf73df2f091fdfc4a9f4ef278b019aa6d31c7
+      url: oci://ghcr.io/m0nsterrr/helm-charts/joal
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:

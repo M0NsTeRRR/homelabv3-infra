@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: node-feature-discovery
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: node-feature-discovery
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.20.1
+        digest: sha256:5c4df0919041454a3a2095965e3ada6bb514095731921f3055aa539669e79e54
+      url: oci://registry.k8s.io/nfd/charts/node-feature-discovery
   interval: 1h
   values:
     worker:

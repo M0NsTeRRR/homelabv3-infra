@@ -5,10 +5,37 @@ kind: HelmRelease
 metadata:
   name: jellyfin
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: jellyfin
+    spec:
+      interval: 15m
+      ref:
+        tag: 3.0.0
+        digest: sha256:3814e66f8096488232e62432114eeaff306262cba7fb3f8f22662d16b7a41c80
+      url: oci://ghcr.io/m0nsterrr/helm-charts/jellyfin
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
+  # The chart always renders its config PVC, which is also created by the volsync
+  # component (same name). Step 1 of the handoff: keep the PVC when it leaves the
+  # release. Step 2 (after this has been applied): replace this patch with
+  # `$patch: delete` so only the volsync PVC remains.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: PersistentVolumeClaim
+              name: ${APP}
+            patch: |-
+              apiVersion: v1
+              kind: PersistentVolumeClaim
+              metadata:
+                name: ${APP}
+                annotations:
+                  helm.sh/resource-policy: keep
   values:
     config:
       persistence:

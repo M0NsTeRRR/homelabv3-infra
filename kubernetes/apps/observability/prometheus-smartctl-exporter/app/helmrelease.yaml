@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: prometheus-smartctl-exporter
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-smartctl-exporter
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.19.2
+        digest: sha256:46a6b67ffcb30baf6b859aacde6bfd555ba702be1efe4d5912b1b3290f6e18bd
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-smartctl-exporter
   interval: 1h
   values:
     service:

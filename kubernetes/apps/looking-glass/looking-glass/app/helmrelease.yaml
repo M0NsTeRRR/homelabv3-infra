@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: looking-glass
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: looking-glass
+    spec:
+      interval: 15m
+      ref:
+        tag: 1.5.0
+        digest: sha256:3e7594c6901ac0ae7504f4c465cc6008aca8e8feb609606e9abf1aa29cbea93f
+      url: oci://ghcr.io/m0nsterrr/helm-charts/looking-glass
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:

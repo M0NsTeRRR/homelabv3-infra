@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: homepage
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: homepage
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.10.0
+        digest: sha256:e3289623ac2f9a710c3e742220f3ee590693c6b70ad45781fc5e268e848af24c
+      url: oci://ghcr.io/m0nsterrr/helm-charts/homepage
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     config:

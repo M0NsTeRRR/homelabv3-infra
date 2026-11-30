@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: securo
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: securo
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.23.0
+        digest: sha256:7aa4dd3575acb08fd1a41b5a410e0d9118079d9774dac2cefd6245932f24622d
+      url: oci://ghcr.io/securo-finance/charts/securo
   interval: 1h
   values:
     global:

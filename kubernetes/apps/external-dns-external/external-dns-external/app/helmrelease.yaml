@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: external-dns
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: external-dns
+    spec:
+      interval: 15m
+      ref:
+        tag: 1.24.0
+        digest: sha256:5485987599c2f007d914dab0ecc638cf8615ce68833c377fffdf068ddfbf13b6
+      url: oci://ghcr.io/home-operations/charts-mirror/external-dns
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/home-operations/charts-mirror.*$"
   interval: 1h
   values:
     nameOverride: "external-dns-external"

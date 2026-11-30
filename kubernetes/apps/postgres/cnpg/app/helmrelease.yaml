@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: cnpg
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: cnpg
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.29.2
+        digest: sha256:3bfb3670ccb80c7f2e6bef3189c1599ad4b6d6f0a52fb745f986ac5b511d2fc0
+      url: oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg
   interval: 1h
   values:
     monitoring:

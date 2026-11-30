@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: flaresolverr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: flaresolverr
+    spec:
+      interval: 15m
+      ref:
+        tag: 2.6.0
+        digest: sha256:ff7784b7dafbf659ec3af4fa8153085ac392d738fb1b2387da23fa311ef4d900
+      url: oci://ghcr.io/m0nsterrr/helm-charts/flaresolverr
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     serviceMonitor:

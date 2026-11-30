@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: valkey-operator
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: valkey-operator
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.9.0
+        digest: sha256:31dd742746d87835ad11be4022e7fe79e479b4a2e45bbee3ea11479a28237aa0
+      url: oci://ghcr.io/valkey-io/valkey-helm/valkey-operator
   interval: 1h
   values:
     metrics:

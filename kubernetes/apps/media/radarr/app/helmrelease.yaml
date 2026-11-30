@@ -5,9 +5,19 @@ kind: HelmRelease
 metadata:
   name: radarr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: radarr
+    spec:
+      interval: 15m
+      ref:
+        tag: 3.8.0
+        digest: sha256:a529054fbd86756c0b938a011dd3023c025791e85cff42ca720f0e32791d86d5
+      url: oci://ghcr.io/m0nsterrr/helm-charts/radarr
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
     annotations:
