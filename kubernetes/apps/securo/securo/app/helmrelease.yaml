@@ -49,7 +49,7 @@ spec:
       extraEnvFrom: &pg-env-from
         - configMapRef:
             name: securo-postgres
-      extraEnv:
+      extraEnv: &oidc-env
         - name: SSL_CERT_FILE
           value: /var/run/secrets/root-ca/ca.crt
         - name: OIDC_CLIENT_ID
@@ -81,15 +81,18 @@ spec:
 
     celeryWorker:
       extraEnvFrom: *pg-env-from
+      extraEnv: *oidc-env
       extraVolumes: *pg-volumes
       extraVolumeMounts: *pg-mounts
 
     celeryBeat:
       extraEnvFrom: *pg-env-from
+      extraEnv: *oidc-env
       extraVolumes: *pg-volumes
       extraVolumeMounts: *pg-mounts
 
     migration:
       extraEnvFrom: *pg-env-from
+      extraEnv: *oidc-env
       extraVolumes: *pg-volumes
       extraVolumeMounts: *pg-mounts
