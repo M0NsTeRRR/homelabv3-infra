@@ -22,6 +22,7 @@ spec:
   values:
     server:
       extraArgs:
+        enableTCP6: true
         retention.maxDiskUsagePercent: 90
       persistentVolume:
         size: 100Gi

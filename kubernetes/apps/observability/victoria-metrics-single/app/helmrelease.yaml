@@ -21,6 +21,8 @@ spec:
   interval: 1h
   values:
     server:
+      extraArgs:
+        enableTCP6: true
       persistentVolume:
         size: 100Gi
       service:
