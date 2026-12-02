@@ -33,6 +33,9 @@ spec:
   values:
     fullnameOverride: jellyfin
 
+    deploymentStrategy:
+      type: Recreate
+
     persistence:
       config:
         existingClaim: ${APP}
