@@ -10,27 +10,20 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 2.8.1
-        digest: sha256:113fb92d5380b9ca9b2a9885857eab4d8c7315ed6b0c055e91acdfff36216928
-      url: oci://ghcr.io/m0nsterrr/helm-charts/recyclarr
-      verify:
-        provider: cosign
-        matchOIDCIdentity:
-          - issuer: "^https://token.actions.githubusercontent.com$"
-            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
+        tag: 9.0.0
+        digest: sha256:f3f6a297ff6603c203d8b3426ba23fc03b23be3c88a469f093bcf016edf2bc51
+      url: oci://ghcr.io/recyclarr/charts/recyclarr
   interval: 1h
   values:
-    extraEnvFrom:
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
+    apiKey:
+      existingSecret: recyclarr-openbao
+      existingSecretKey: RECYCLARR_API_KEY
+    configs:
+      existingConfigMap: recyclarr-files
+    envFrom:
       - configMapRef:
           name: recyclarr
       - secretRef:
           name: recyclarr-openbao
-    volumes:
-      - name: &volume-config recyclarr-files
-        configMap:
-          name: recyclarr-files
-    volumeMounts:
-      - name: *volume-config
-        mountPath: /config/recyclarr.yml
-        subPath: recyclarr.yml
-        readOnly: true

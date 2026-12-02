@@ -140,10 +140,10 @@ openbao_policies:
           - read
   - name: qbittorrent
     rules:
-      - path: secret/data/homelab/prod/qbittorrent
+      - path: secret/data/homelab/prod/gluetun
         capabilities:
           - read
-      - path: secret/data/homelab/prod/gluetun
+      - path: secret/data/homelab/prod/qbittorrent
         capabilities:
           - read
   - name: qui
@@ -158,10 +158,13 @@ openbao_policies:
           - read
   - name: recyclarr
     rules:
-      - path: secret/data/homelab/prod/sonarr
+      - path: secret/data/homelab/prod/radarr
         capabilities:
           - read
-      - path: secret/data/homelab/prod/radarr
+      - path: secret/data/homelab/prod/recyclarr
+        capabilities:
+          - read
+      - path: secret/data/homelab/prod/sonarr
         capabilities:
           - read
   - name: rook-ceph-cluster

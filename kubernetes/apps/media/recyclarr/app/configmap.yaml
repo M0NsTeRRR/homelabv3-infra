@@ -12,7 +12,7 @@ metadata:
   name: recyclarr-files
 data:
   recyclarr.yml: |-
-    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
 
     sonarr:
       series:
