@@ -6,23 +6,17 @@ metadata:
   name: jellyfin
 spec:
   chart:
-    kind: OCIRepository
     spec:
-      interval: 15m
-      ref:
-        tag: 3.0.0
-        digest: sha256:3814e66f8096488232e62432114eeaff306262cba7fb3f8f22662d16b7a41c80
-      url: oci://ghcr.io/m0nsterrr/helm-charts/jellyfin
-      verify:
-        provider: cosign
-        matchOIDCIdentity:
-          - issuer: "^https://token.actions.githubusercontent.com$"
-            subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
+      chart: jellyfin
+      version: 3.7.0
+      sourceRef:
+        kind: HelmRepository
+        name: jellyfin
   interval: 1h
-  # The chart always renders its config PVC, which is also created by the volsync
-  # component (same name). Step 1 of the handoff: keep the PVC when it leaves the
-  # release. Step 2 (after this has been applied): replace this patch with
-  # `$patch: delete` so only the volsync PVC remains.
+  # The previous chart rendered the config PVC (also created by the volsync
+  # component). The official chart uses persistence.config.existingClaim and no
+  # longer renders it, so the PVC leaves the release: keep it so Helm never
+  # deletes it during the chart switch. Safe to remove once the migration is done.
   postRenderers:
     - kustomize:
         patches:
@@ -37,10 +31,13 @@ spec:
                 annotations:
                   helm.sh/resource-policy: keep
   values:
-    config:
-      persistence:
-        name: ${APP}
-        size: ${VOLSYNC_CAPACITY:=5Gi}
+    fullnameOverride: jellyfin
+
+    persistence:
+      config:
+        existingClaim: ${APP}
+      media:
+        enabled: false
 
     volumes:
       - name: &volume-ca ca-certs
@@ -64,19 +61,16 @@ spec:
         subPath: tv
         readOnly: true
 
-    route:
-      main:
-        enabled: true
-        kind: HTTPRoute
-        apiVersion: gateway.networking.k8s.io/v1
-        annotations:
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/group: Media
-          gethomepage.dev/name: Jellyfin
-          gethomepage.dev/description: Media System
-          gethomepage.dev/icon: jellyfin.png
-        parentRefs:
-          - name: internal
-            namespace: gateway
-        hostnames:
-          - jellyfin.unicornafk.fr
+    httpRoute:
+      enabled: true
+      annotations:
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/group: Media
+        gethomepage.dev/name: Jellyfin
+        gethomepage.dev/description: Media System
+        gethomepage.dev/icon: jellyfin.png
+      parentRefs:
+        - name: internal
+          namespace: gateway
+      hostnames:
+        - jellyfin.unicornafk.fr

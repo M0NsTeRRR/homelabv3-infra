@@ -45,7 +45,6 @@ spec:
     extensions:
       - name: pgvector
         image:
-          # Tracked by .github/renovate/cnpg.json5. The tag embeds the PG major: bump it with imageName.
           reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie@sha256:ad900cd33c9a5520930659b0a99bef6ebc16f1977daaf37b6df4edce08fa71e0
 
     pg_hba:
