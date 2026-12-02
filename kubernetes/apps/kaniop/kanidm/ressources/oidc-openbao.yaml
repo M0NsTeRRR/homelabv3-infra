@@ -37,6 +37,7 @@ spec:
   origin: https://openbao.unicornafk.fr:8200
   redirectUrl:
     - https://openbao.unicornafk.fr:8200/ui/vault/auth/oidc/oidc/callback
+    - https://openbao.unicornafk.fr:8200/v1/auth/oidc/oidc/callback
   preferShortUsername: true
   scopeMap:
     - group: openbao-admin
