@@ -1,0 +1,65 @@
+---
+# VIP of the k3s API server (k8s.unicornafk.fr), announced in L2 by Cilium.
+# Only available once the cluster is running: bootstrap uses k3s_bootstrap_join_url.
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: apiserver
+spec:
+  blocks:
+    - start: 192.168.10.80
+      stop: 192.168.10.80
+    - start: 2a0c:b641:02c0:110::80
+      stop: 2a0c:b641:02c0:110::80
+  serviceSelector:
+    matchLabels:
+      cilium.io/pool: apiserver
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apiserver
+  labels:
+    cilium.io/pool: apiserver
+  annotations:
+    lbipam.cilium.io/ips: 192.168.10.80,2a0c:b641:2c0:110::80
+spec:
+  type: LoadBalancer
+  ipFamilyPolicy: RequireDualStack
+  ports:
+    - name: https
+      port: 6443
+      protocol: TCP
+      targetPort: 6443
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: apiserver-ipv4
+  labels:
+    kubernetes.io/service-name: apiserver
+addressType: IPv4
+ports:
+  - name: https
+    port: 6443
+    protocol: TCP
+endpoints:
+  - addresses: [192.168.10.81]
+  - addresses: [192.168.10.82]
+  - addresses: [192.168.10.83]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: apiserver-ipv6
+  labels:
+    kubernetes.io/service-name: apiserver
+addressType: IPv6
+ports:
+  - name: https
+    port: 6443
+    protocol: TCP
+endpoints:
+  - addresses: ["2a0c:b641:2c0:110::81"]
+  - addresses: ["2a0c:b641:2c0:110::82"]
+  - addresses: ["2a0c:b641:2c0:110::83"]

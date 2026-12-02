@@ -21,13 +21,24 @@ systemd_resolved_dot: false
 
 k3s_server: true
 # Passed by the justfile when creating a new cluster: the node with k3s_server_init runs cluster-init,
-# the others join it directly because the VIP (kube-vip) needs a running cluster
+# the others join it directly because the VIP (Cilium L2 LoadBalancer, see
+# kubernetes/apps/cilium/cilium/app/apiserver.yaml) needs a running cluster
 k3s_bootstrap: false
 k3s_bootstrap_join_url: https://192.168.10.81:6443
 k3s_join_url: https://192.168.10.80:6443
 k3s_ha_controlplane_ip:
+  - k8s.unicornafk.fr
+  - k8s-1.unicornafk.fr
+  - k8s-2.unicornafk.fr
+  - k8s-3.unicornafk.fr
   - 192.168.10.80
+  - 192.168.10.81
+  - 192.168.10.82
+  - 192.168.10.83
   - 2a0c:b641:2c0:110::80
+  - 2a0c:b641:2c0:110::81
+  - 2a0c:b641:2c0:110::82
+  - 2a0c:b641:2c0:110::83
 k3s_issuer_url: https://sso.unicornafk.fr/oauth2/openid/kubernetes
 k3s_client_id: kubernetes
 k3s_cluster_cidr_ipv4: 10.42.0.0/16
