@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 5.10.0
-        digest: sha256:e3289623ac2f9a710c3e742220f3ee590693c6b70ad45781fc5e268e848af24c
+        tag: 5.11.2
+        digest: sha256:8366cc3f1ac13186626f7b9107845eeda119e58560215bc2dc09d87b601d21a4
       url: oci://ghcr.io/m0nsterrr/helm-charts/homepage
       verify:
         provider: cosign
@@ -20,10 +20,6 @@ spec:
             subject: "^https://github.com/M0NsTeRRR/helm-charts.*$"
   interval: 1h
   values:
-    config:
-      allowedHosts:
-        - &hostname homepage.unicornafk.fr
-
     annotations:
       reloader.stakater.com/auto: "true"
 
@@ -109,4 +105,4 @@ spec:
           - name: internal
             namespace: gateway
         hostnames:
-          - *hostname
+          - homepage.unicornafk.fr
