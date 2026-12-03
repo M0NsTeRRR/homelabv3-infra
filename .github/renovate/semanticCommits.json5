@@ -31,6 +31,29 @@
       'semanticCommitScope': 'container'
     },
     {
+      'matchManagers': ['flux', 'helmfile', 'helmv3'],
+      'matchUpdateTypes': ['major'],
+      'commitMessagePrefix': 'feat(helm)!: '
+    },
+    {
+      'matchManagers': ['flux', 'helmfile', 'helmv3'],
+      'matchUpdateTypes': ['minor'],
+      'semanticCommitType': 'feat',
+      'semanticCommitScope': 'helm'
+    },
+    {
+      'matchManagers': ['flux', 'helmfile', 'helmv3'],
+      'matchUpdateTypes': ['patch'],
+      'semanticCommitType': 'fix',
+      'semanticCommitScope': 'helm'
+    },
+    {
+      'matchManagers': ['flux', 'helmfile', 'helmv3'],
+      'matchUpdateTypes': ['digest'],
+      'semanticCommitType': 'chore',
+      'semanticCommitScope': 'helm'
+    },
+    {
       'matchDatasources': ['galaxy', 'galaxy-collection'],
       'matchUpdateTypes': ['major'],
       'commitMessagePrefix': 'feat(ansible)!: '
