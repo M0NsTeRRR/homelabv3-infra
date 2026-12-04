@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.19.3
-        digest: sha256:90bf0301a6a7b74b28ce0dba3a2f6e08a33f108b06e54c2bb549186cad8391f0
+        tag: 0.20.1
+        digest: sha256:d1bcc7d48f9af5156cad45b2681b20fa0b7a784dc399c3949c985ac755a97bf9
       url: oci://ghcr.io/prometheus-community/charts/prometheus-smartctl-exporter
   interval: 1h
   values:
