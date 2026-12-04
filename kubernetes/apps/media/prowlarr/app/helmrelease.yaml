@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 3.11.0
-        digest: sha256:57452eb5776964677d0ae0b2f3cfa5901c5abdf571407537147c1583f392ba61
+        tag: 4.0.0
+        digest: sha256:ba3959c811d22d9d831c7ffd53b7be95d65a74c90b411e451363e51a4bfe1808
       url: oci://ghcr.io/m0nsterrr/helm-charts/prowlarr
       verify:
         provider: cosign
