@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.9.0
-        digest: sha256:31dd742746d87835ad11be4022e7fe79e479b4a2e45bbee3ea11479a28237aa0
+        tag: 0.10.1
+        digest: sha256:4c217f68cee75c64b95d925bb78d2fedd92a712fdcb64220fb6a9521bf38de15
       url: oci://ghcr.io/valkey-io/valkey-helm/valkey-operator
   interval: 1h
   values:
