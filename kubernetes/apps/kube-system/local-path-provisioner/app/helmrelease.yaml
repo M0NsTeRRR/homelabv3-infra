@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.0.37
-        digest: sha256:81033683ce790e593524b2105945ee0d81bf6608f0c85eb5e0c1082cc74ff03d
+        tag: 0.0.38
+        digest: sha256:1ce92a11ca669cdd68f5183f424e9edf7f5ce85c5f11689fac74074dec530ef6
       url: oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner
   interval: 1h
   values: {}
