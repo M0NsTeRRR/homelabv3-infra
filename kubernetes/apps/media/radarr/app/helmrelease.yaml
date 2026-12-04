@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 3.8.0
-        digest: sha256:a529054fbd86756c0b938a011dd3023c025791e85cff42ca720f0e32791d86d5
+        tag: 4.0.0
+        digest: sha256:f836ba40c3f2eda47eb6c2a67849ab6cd1b7513b76f3c28f67faa80b0356b423
       url: oci://ghcr.io/m0nsterrr/helm-charts/radarr
       verify:
         provider: cosign
