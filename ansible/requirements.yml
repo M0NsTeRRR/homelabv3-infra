@@ -5,4 +5,4 @@ collections:
   - name: community.crypto
     version: "3.6.0"
   - name: community.general
-    version: "14.0.1"
+    version: "14.1.0"
