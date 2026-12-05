@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.24.0
-        digest: sha256:d7ca4b85dfd7a49b6084f8b65026449fdca91a36670cedf0e86c3d9dd0092038
+        tag: 0.25.0
+        digest: sha256:c9ed614ae3f29eb51cc64e298be0b190d390fcad46b9c072407b70c89eb3e6dc
       url: oci://ghcr.io/securo-finance/charts/securo
   interval: 1h
   values:
