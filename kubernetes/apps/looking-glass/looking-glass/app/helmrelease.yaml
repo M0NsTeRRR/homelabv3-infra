@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 1.5.0
-        digest: sha256:3e7594c6901ac0ae7504f4c465cc6008aca8e8feb609606e9abf1aa29cbea93f
+        tag: 2.0.0
+        digest: sha256:4f667659c693ab3ea0f75ab7368f3c428a466f88ced0e82056b229bb4ea7f639
       url: oci://ghcr.io/m0nsterrr/helm-charts/looking-glass
       verify:
         provider: cosign
