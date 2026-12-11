@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.130.0
-        digest: sha256:8b7eb6c697dd3180613fe8172057e3eb7dbc71919f2175acbb143efe9ff99952
+        tag: 0.131.0
+        digest: sha256:bf0c6ce2d35d3101d96b435f4ed9b31a9da71244caa952af9fea8dc5b49d637d
       url: oci://ghcr.io/open-telemetry/opentelemetry-helm-charts/opentelemetry-operator
   interval: 1h
   values:
