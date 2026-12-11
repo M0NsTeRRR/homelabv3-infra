@@ -45,7 +45,7 @@ spec:
     extensions:
       - name: pgvector
         image:
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie@sha256:40e695f557128fa9403f78c6706d9ddaaa95255fcfa41f3e45ba22239d722bbd
+          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie@sha256:61b6535a3001d028d648edfd34707206b90f3e216d8754ffabc7b3b9d572e9fd
 
     pg_hba:
       - hostssl all all all cert clientcert=verify-full map=pooler-map
