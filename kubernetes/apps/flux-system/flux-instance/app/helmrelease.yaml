@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.64.0
-        digest: sha256:28b92bc5df9d58000965e7a5fdbdec2e4ae9b8d8ffac165248eefa0a2cef82a1
+        tag: 0.64.1
+        digest: sha256:ea948c03c03dfba55af2cdc8da3a1cddec0bc3f1a7b4673b2514d8c9b60d392a
       url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-instance
       verify:
         provider: cosign
