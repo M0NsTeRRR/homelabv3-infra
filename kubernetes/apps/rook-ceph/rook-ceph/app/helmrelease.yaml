@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 1.21.3
-        digest: sha256:ffc5eb1170123bcf9deea103b183cc1de49e0f11516e6e5aebfb356ee600b014
+        tag: 1.21.4
+        digest: sha256:c0b3cde5c3aaea8d348c77a02a74665516be203132599ce3bbc6384daa533c52
       url: oci://ghcr.io/rook/rook-ceph
   interval: 1h
   values:
