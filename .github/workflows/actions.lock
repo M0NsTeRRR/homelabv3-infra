@@ -15,7 +15,7 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/kubernetes-lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'home-operations/flate@v0.8.1'
+        - 'home-operations/flate@v0.8.2'
     '.github/workflows/octodns.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
@@ -60,9 +60,9 @@ dependencies:
         commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'home-operations/flate@v0.8.1':
-        ref: 'v0.8.1'
-        commit: 'sha1-da0b09e42e36df3e4b1f5ac5c611df444a7690b4'
+    'home-operations/flate@v0.8.2':
+        ref: 'v0.8.2'
+        commit: 'sha1-618e44b5785f81a16f64217f0323f0934d638580'
         owner_id: 152294696
         repo_id: 1246047993
         uses:
