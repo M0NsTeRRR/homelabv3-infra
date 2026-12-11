@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 1.21.3
-        digest: sha256:c4e1a8533f3e3a3cc355aef8cfab8ade144926d29068f9977bf90a04e3c3b1b6
+        tag: 1.21.4
+        digest: sha256:53629c49210584a0619383528c73445b992ed1e8f8e31cb124d5c2a51d7f366f
       url: oci://ghcr.io/rook/rook-ceph-cluster
   interval: 1h
   timeout: 10m
