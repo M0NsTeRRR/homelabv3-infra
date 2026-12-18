@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.30.8
-        digest: sha256:91ec229677b4b6bf14cbb45ddbb6a04dd15afd504459fca33f44646287269c66
+        tag: 0.30.9
+        digest: sha256:f8a78f055decfc97b53b7a1fa791ba7126b32024bc6b6ad252f5cb0ac72ba63e
       url: oci://ghcr.io/openbao/charts/openbao
       verify:
         provider: cosign
