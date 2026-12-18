@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: v1.21.4
-        digest: sha256:098dbf33a43a89d87e9cdaf4037f1b16c5b827de88ab7bb8a29459d2860a9f3b
+        tag: v1.22.0
+        digest: sha256:dbc23aaa355e78f3c7e0d4d0fdeb677935bcd5d999b02675d05ee57a7c134016
       url: oci://quay.io/jetstack/charts/cert-manager
   interval: 1h
   values:
