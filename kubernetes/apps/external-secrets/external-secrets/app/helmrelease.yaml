@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 2.15.0
-        digest: sha256:839666a0c7dd395b4c6bdc616e31b3a839407afbedf33620696578ab6f2268cb
+        tag: 3.0.0
+        digest: sha256:5dd124b65ae97d5196aab684427b79ee55d513036839d7e44a940d95c3ef3f86
       url: oci://ghcr.io/external-secrets/charts/external-secrets
       verify:
         provider: cosign
