@@ -238,7 +238,7 @@ spec:
               value: *datasource
         VictoriaLogs:
           gnetId: 22084
-          revision: 12
+          revision: 13
           datasource:
             - name: DS_PROMETHEUS
               value: *datasource
