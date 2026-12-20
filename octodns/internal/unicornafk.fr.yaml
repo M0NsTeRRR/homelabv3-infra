@@ -6,25 +6,11 @@ ap1:
 dns:
   - type: CNAME
     value: r1.unicornafk.fr.
-grandstream:
-  - type: A
-    value: "192.168.50.81"
-  - type: AAAA
-    value: "2a0c:b641:02c0:150::81"
 home-assistant:
   - type: A
     value: "192.168.20.33"
   - type: AAAA
     value: "2a0c:b641:02c0:120::33"
-hs110-chambre1:
-  - type: A
-    value: "192.168.50.103"
-hs110-rack1:
-  - type: A
-    value: "192.168.50.101"
-hs110-rack2:
-  - type: A
-    value: "192.168.50.102"
 k8s:
   - type: A
     value: "192.168.10.80"
@@ -50,12 +36,6 @@ kvm1:
     value: "192.168.30.51"
   - type: AAAA
     value: "2a0c:b641:02c0:130::51"
-meross-monsieur-cuisine:
-  - type: A
-    value: "192.168.50.105"
-meross-tireuse:
-  - type: A
-    value: "192.168.50.104"
 monitor01:
   - type: A
     value: "192.168.50.120"
@@ -98,16 +78,6 @@ r1:
     value: "192.168.6.1"
   - type: AAAA
     value: "2a0c:b641:02c0:106::1"
-r2:
-  - type: A
-    value: "192.168.6.3"
-  - type: AAAA
-    value: "2a0c:b641:02c0:106::3"
-samsung-tv:
-  - type: A
-    value: "192.168.50.91"
-  - type: AAAA
-    value: "2a0c:b641:02c0:150::91"
 server:
   - type: A
     value:
@@ -144,27 +114,11 @@ sw2:
     value: "192.168.40.2"
   - type: AAAA
     value: "2a0c:b641:02c0:140::2"
-xiaomi-bulb-chambre1:
+sw3:
   - type: A
-    value: "192.168.50.111"
-xiaomi-bulb-entree:
-  - type: A
-    value: "192.168.50.119"
-xiaomi-bulb-salon:
-  - type: A
-    value: "192.168.50.113"
-xiaomi-lamp-cuisine:
-  - type: A
-    value: "192.168.50.118"
-xiaomi-lamp-salon:
-  - type: A
-    value: "192.168.50.117"
-xiaomi-led-bar:
-  - type: A
-    value: "192.168.50.116"
-xiaomi-led-chambre1:
-  - type: A
-    value: "192.168.50.115"
+    value: "192.168.40.3"
+  - type: AAAA
+    value: "2a0c:b641:02c0:140::3"
 xiaomi-light-bar:
   - type: A
     value: "192.168.50.114"
