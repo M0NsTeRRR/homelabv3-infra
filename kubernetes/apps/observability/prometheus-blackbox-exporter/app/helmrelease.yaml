@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 12.0.0
-        digest: sha256:43d10d7fc0c809fdb60ba9a60cea15f59b00b98b719ac18202ce091d9cf629eb
+        tag: 12.2.0
+        digest: sha256:1e1311a073a0b32c1ec8cf37b5066c583a2915facce39322ef047bf2ee1a260e
       url: oci://ghcr.io/prometheus-community/charts/prometheus-blackbox-exporter
   interval: 1h
   values:
