@@ -15,4 +15,4 @@ patches:
         value:
           - name: vector
             # renovate: depName=ghcr.io/cloudnative-pg/pgvector extractVersion=^(?<version>\d+(\.\d+)*)-19-trixie$
-            version: "0.8.7"
+            version: "1.0.0"
