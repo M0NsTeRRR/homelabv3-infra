@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 33.0.2
-        digest: sha256:d327bd0fc1c77b62e481791650ef6fcfff9982646bcaca4cd2483c447630fe77
+        tag: 34.0.0
+        digest: sha256:1278dd0907f8826c2062e5d6bc081fd3b41bb6a10ec7e144aedf0dab010fb783
       url: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
   interval: 1h
