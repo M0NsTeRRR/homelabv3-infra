@@ -9,8 +9,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 1.1.0
-        digest: sha256:8c9ddb89e991889a41876b4eac85908a04dbe007b3766843bdac5db59ccab2a2
+        tag: 1.1.2
+        digest: sha256:ae193e43dd92c42e0a5fc7775645505c553d419d85d0cb10fa00ee6bd1f8d931
       url: oci://ghcr.io/home-operations/charts-mirror/ceph-csi-drivers
   interval: 1h
   values:
