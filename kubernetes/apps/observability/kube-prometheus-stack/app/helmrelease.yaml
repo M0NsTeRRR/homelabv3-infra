@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 96.9.5
-        digest: sha256:8a035d623b1c7b1064596e6cbb693c70d936101869660d7bb19cb093384da113
+        tag: 96.9.6
+        digest: sha256:7344e6a667c85bb8eea37b0442fe5afb80f6b65641beecc6742bace5dadd05a5
       url: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
   interval: 1h
   values:
