@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 5.11.2
-        digest: sha256:8366cc3f1ac13186626f7b9107845eeda119e58560215bc2dc09d87b601d21a4
+        tag: 5.13.0
+        digest: sha256:bd1731b7d31f10e7df4eb12ef4b3daaef513d9dd62816befae4c3dda493f1a20
       url: oci://ghcr.io/m0nsterrr/helm-charts/homepage
       verify:
         provider: cosign
