@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 7.5.2
-        digest: sha256:8af98cf9b53905bd7213357d75dae1783ab95d808be44844bacaafb198bc5618
+        tag: 7.5.3
+        digest: sha256:b19c9fc0f8fa6c2a89a4bd68da1f9a8e524e84fa7c967e55274de19047dee99d
       url: oci://ghcr.io/m0nsterrr/helm-charts/qbittorrent
       verify:
         provider: cosign
