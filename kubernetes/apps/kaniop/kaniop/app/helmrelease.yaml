@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.27.0
-        digest: sha256:7c2837194933b9357462bbf892bb471a382937c58496f8d93de4792fecec1954
+        tag: 0.27.1
+        digest: sha256:9da85f5b79aaa99e3bd0636ec282a3e6791b4b1277a24aa4f337cbc74b23fbef
       url: oci://ghcr.io/pando85/helm-charts/kaniop
   interval: 1h
   values:
