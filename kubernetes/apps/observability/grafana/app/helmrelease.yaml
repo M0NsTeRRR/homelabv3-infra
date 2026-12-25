@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 15.5.0
-        digest: sha256:84be6f0e4ccdd93ddb8cb37d11bf29ecad2b83d1c2f588971acdc1d3043c046d
+        tag: 15.5.4
+        digest: sha256:bd67da38363d2b79a5a742a59a89bb3eb02d3b9f3e387f05a5ce43cece2609d3
       url: oci://ghcr.io/grafana-community/helm-charts/grafana
   interval: 1h
   values:
