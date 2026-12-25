@@ -62,7 +62,7 @@ spec:
     - server auth
   dnsNames:
     - pooler-rw.postgres.svc
-    - pooler-rw.svc.cluster.local
+    - pooler-rw.postgres.svc.cluster.local
   issuerRef:
     name: openbao
     kind: ClusterIssuer
