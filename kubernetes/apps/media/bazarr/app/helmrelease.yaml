@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 2.5.0
-        digest: sha256:a4a8b2e363dc3baa0c3f2758043743c03e462c0babbe61995d9dd43d7aeeae9a
+        tag: 2.5.1
+        digest: sha256:53a9634a47a0e65024663cec24fd97c0025d638bd51060af64b48d4e668e168d
       url: oci://ghcr.io/m0nsterrr/helm-charts/bazarr
       verify:
         provider: cosign
