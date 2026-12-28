@@ -1,8 +1,8 @@
 "":
-  #  - type: NS
-  #    values:
-  #      - 'ns0.dom.scw.cloud.'
-  #      - 'ns1.dom.scw.cloud.'
+  - type: NS
+    values:
+      - "ns11.infomaniak.ch."
+      - "ns12.infomaniak.ch."
   - type: CAA
     values:
       - flags: 0
@@ -29,7 +29,7 @@ _dmarc:
     value: v=DMARC1\; p=reject\; aspf=s\; adkim=s\; rua=mailto:noc@as21250.net\; ruf=mailto:noc@as21250.net\;
 _smtp._tls:
   - type: TXT
-    value: v=TLSRPTv1\; rua=mailto:noc@adminafk.fr\;"
+    value: v=TLSRPTv1\; rua=mailto:noc@adminafk.fr\;
 protonmail2._domainkey:
   - type: CNAME
     value: protonmail2.domainkey.dgnik3qjnqlslo3wp5cn3stwn3stngzrfru5a6iriojittyaqllcq.domains.proton.ch.

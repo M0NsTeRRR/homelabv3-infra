@@ -1,8 +1,8 @@
 "":
-  #  - type: NS
-  #    values:
-  #      - "ns0.dom.scw.cloud."
-  #      - "ns1.dom.scw.cloud."
+  - type: NS
+    values:
+      - "ns11.infomaniak.ch."
+      - "ns12.infomaniak.ch."
   - type: CAA
     values:
       - flags: 0
@@ -35,10 +35,10 @@ _github-pages-challenge-M0NsTeRRR:
     value: 3d8e8d04a6f41d4c7308cb45b236e9
 _smtp._tls:
   - type: TXT
-    value: v=TLSRPTv1\; rua=mailto:security@adminafk.fr\;"
+    value: v=TLSRPTv1\; rua=mailto:security@adminafk.fr\;
 _smtp._tls.mail:
   - type: TXT
-    value: v=TLSRPTv1\; rua=mailto:security@adminafk.fr\;"
+    value: v=TLSRPTv1\; rua=mailto:security@adminafk.fr\;
 dkim02._domainkey.mail:
   - type: CNAME
     value: dkim02._domainkey.alias.proton.me.
