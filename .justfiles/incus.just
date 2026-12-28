@@ -50,12 +50,14 @@ configure:
         oidc.issuer={{ oidc_issuer }} \
         oidc.scopes=openid,profile,email
 
-# Create the prod and lab networks, joining members are prompted for their parent during the join
+# Create networks, joining members are prompted for their parent during the join
 networks:
     incus network create {{ cluster }}:prod --target {{ bootstrap_node }}.{{ domain }} parent={{ nic }}
     incus network create {{ cluster }}:lab --target {{ bootstrap_node }}.{{ domain }} parent={{ nic }}
+    incus network create {{ cluster }}:iot --target {{ bootstrap_node }}.{{ domain }} parent={{ nic }}
     incus network create {{ cluster }}:prod --type=physical vlan=10
     incus network create {{ cluster }}:lab --type=physical vlan=20
+    incus network create {{ cluster }}:iot --type=physical vlan=70
 
 # List cluster members
 list:
