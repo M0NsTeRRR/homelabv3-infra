@@ -17,6 +17,7 @@ vault.json.secrets
 # Doc
 .cache
 site
+docs/assets/diagrams
 
 # flatcar
 flatcar/.env

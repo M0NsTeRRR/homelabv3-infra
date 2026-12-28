@@ -15,6 +15,7 @@
   packages = [
     pkgs.secretspec
     pkgs.cairo # documentation
+    pkgs.d2
     pkgs.just
     pkgs.incus
     pkgs.gnupg

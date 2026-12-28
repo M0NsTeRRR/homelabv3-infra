@@ -1,0 +1,320 @@
+vars: {
+  icons: {
+    freetransit: "https://freetransit.net/freetransit-icon.png"
+    ifog: "https://ifog.ch/user/images/g5_helium/logo.ico"
+    proton: "https://cdn.simpleicons.org/proton/6D4AFF"
+    jetkvm: "https://jetkvm.com/favicon-96x96.png"
+    infomaniak: "https://cdn.simpleicons.org/infomaniak/0098FF"
+    free: "https://www.free.fr/favicon.ico"
+    brocade: "https://cdn.simpleicons.org/broadcom/CC092F"
+    mikrotik: "https://cdn.simpleicons.org/mikrotik/6B7F93"
+    ubiquiti: "https://cdn.simpleicons.org/ubiquiti/0559C9"
+    nvidia: "https://cdn.simpleicons.org/nvidia/76B900"
+    truenas: "https://cdn.simpleicons.org/truenas/0095D5"
+  }
+  c: {
+    routing: "#16a34a"
+    prod: "#db2777"
+    lab: "#ea580c"
+    admin: "#ef4444"
+    mgmt: "#d97706"
+    home: "#6366f1"
+    guest: "#0d9488"
+    vpn: "#84cc16"
+    iot: "#0ea5e9"
+    # multi-VLAN trunks: mid grey, readable on both the light and dark themes
+    trunk: "#6b7280"
+  }
+}
+
+direction: down
+
+# Font size per nesting level (a recursive `**` glob exceeds D2 >= 0.12's expansion limit)
+*.style.font-size: 22
+all.*.style.font-size: 22
+all.*.*.style.font-size: 22
+all.*.*.*.style.font-size: 22
+
+all: "" {
+  grid-columns: 2
+  grid-gap: 40
+  style.fill: transparent
+  style.stroke: transparent
+
+  side: "" {
+    style.fill: transparent
+    style.stroke: transparent
+    legend: Legend {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: transparent
+      style.stroke-dash: 3
+
+      vpn: "VPN\n192.168.4.0/24\n2a0c:b641:02c0:104::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.vpn}
+      }
+      routing: "Routing\n192.168.5.0/24\n2001:470:cace:105::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.routing}
+      }
+      prod: "VLAN10 (Prod)\n192.168.10.0/24\n2a0c:b641:02c0:110::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.prod}
+      }
+      lab: "VLAN20 (Lab)\n192.168.20.0/24\n2a0c:b641:02c0:120::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.lab}
+      }
+      admin: "VLAN30 (Admin)\n192.168.30.0/24\n2a0c:b641:02c0:130::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.admin}
+      }
+      mgmt: "VLAN40 (Management)\n192.168.40.0/24\n2a0c:b641:02c0:140::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.mgmt}
+      }
+      home: "VLAN50 (Home)\n192.168.50.0/24\n2a0c:b641:02c0:150::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.home}
+      }
+      guest: "VLAN60 (Guest)\n192.168.60.0/24\n2a0c:b641:02c0:160::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.guest}
+      }
+      iot: "VLAN70 (IOT)\n192.168.70.0/24\n2a0c:b641:02c0:170::/64" {
+        style.fill: transparent
+        style.stroke: transparent
+        width: 360
+        height: 86
+        style.font-color: ${c.iot}
+      }
+    }
+
+  }
+
+  net: "" {
+    style.fill: transparent
+    style.stroke: transparent
+
+    # ---------------------------------------------------------------- cloud
+    internet: Internet {shape: cloud}
+
+    # Provider clouds: logo only (what each one is used for is written in docs/home/architecture.md).
+    # White fill so the logos stay readable in dark mode.
+    freetransit: "" {
+      shape: cloud
+      width: 170
+      height: 92
+      icon: ${icons.freetransit}
+      style.fill: "#ffffff"
+    }
+    ifog: "" {
+      shape: cloud
+      width: 170
+      height: 92
+      icon: ${icons.ifog}
+      style.fill: "#ffffff"
+    }
+    proton: "" {
+      shape: cloud
+      width: 170
+      height: 92
+      icon: ${icons.proton}
+      style.fill: "#ffffff"
+    }
+    infomaniak: "" {
+      shape: cloud
+      width: 170
+      height: 92
+      icon: ${icons.infomaniak}
+      style.fill: "#ffffff"
+    }
+
+    internet -- freetransit
+    internet -- ifog
+    internet -- proton
+    internet -- infomaniak
+
+    # ---------------------------------------------------------------- network
+
+
+    modem: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.free}; width: 34; height: 34}
+      info: "Freebox Ultra\n(bridge mode)" {style.fill: transparent; style.stroke: transparent; width: 209; height: 60; style.font-color: "#0A0F25"}
+    }
+    r1: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.mikrotik}; width: 34; height: 34}
+      info: "CCR2004-1g-12s+2xs\nr1.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 274; height: 60; style.font-color: "#0A0F25"}
+    }
+    sw1: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.brocade}; width: 34; height: 34}
+      info: "ICX 6450-24P\nsw1.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 620; height: 60; style.font-color: "#0A0F25"}
+    }
+    sw2: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.mikrotik}; width: 34; height: 34}
+      info: "CRS304-4XG-IN\nsw2.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 261; height: 60; style.font-color: "#0A0F25"}
+    }
+    sw3: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.brocade}; width: 34; height: 34}
+      info: "ICX7150-C12-POE\nsw3.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 261; height: 60; style.font-color: "#0A0F25"}
+    }
+    ap1: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.ubiquiti}; width: 34; height: 34}
+      info: "Ubiquiti UAP-AC-LITE\nap1.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 300; height: 60; style.font-color: "#0A0F25"}
+    }
+    truenas: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.truenas}; width: 34; height: 34}
+      info: "TrueNAS\nnas.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 261; height: 60; style.font-color: "#0A0F25"}
+    }
+    shield: "" {
+      grid-columns: 1
+      grid-gap: 4
+      style.fill: "#ffffff"
+      logo: "" {shape: image; icon: ${icons.nvidia}; width: 34; height: 34}
+      info: "Nvidia shield\nnvidia-shield.unicornafk.fr" {style.fill: transparent; style.stroke: transparent; width: 391; height: 60; style.font-color: "#0A0F25"}
+    }
+
+    internet -- modem
+    modem -- r1: {
+      style.stroke: ${c.prod}
+      target-arrowhead.label: "SFP+1 - DHCP"
+    }
+    r1 -- sw1: {
+      style.stroke: ${c.routing}
+      style.stroke-width: 4
+      source-arrowhead.label: "SFP+11"
+      target-arrowhead.label: "eth1/2/1"
+    }
+
+    # ---------------------------------------------------------------- servers
+    servers: IncusOS cluster {
+      label.near: top-center
+      grid-columns: 1
+      server1: T-bao MN58U\nserver1.unicornafk.fr
+      server2: T-bao MN58U\nserver2.unicornafk.fr
+      server3: T-bao MN58U\nserver3.unicornafk.fr
+    }
+
+    sw1 -- servers: {
+      style.stroke: ${c.trunk}
+      source-arrowhead.label: "eth1/1/1-3"
+      label: "Trunk 10, 20, 40, 70"
+    }
+
+    # ---------------------------------------------------------------- wired
+    desktop: Desktop
+    desktop3: Desktop
+    jetkvm: "JetKVM\nkvm1.unicornafk.fr" {
+      width: 230
+      height: 100
+      icon: ${icons.jetkvm}
+      icon.near: top-center
+      label.near: bottom-center
+      style.fill: "#ffffff"
+      style.font-color: "#0A0F25"
+    }
+
+    sw1 -- truenas: {
+      style.stroke: ${c.home}
+      source-arrowhead.label: "eth1/1/10"
+    }
+    sw1 -- shield: {
+      style.stroke: ${c.home}
+      source-arrowhead.label: "eth1/1/13"
+    }
+    sw1 -- ap1: {
+      style.stroke: ${c.trunk}
+      target-arrowhead.label: "eth19"
+      source-arrowhead.label: "eth1/1/12"
+      label: "Trunk 50, 60, 70"
+    }
+    sw1 -- sw2: {
+      style.stroke: ${c.trunk}
+      target-arrowhead.label: "ether1"
+      source-arrowhead.label: "eth1/2/2"
+      label: "Trunk 30, 40, 50, 60"
+    }
+    sw2 -- sw3: {
+      style.stroke: ${c.trunk}
+      source-arrowhead.label: "ether2"
+      target-arrowhead.label: "eth1/3/2"
+      label: "Trunk 30, 40, 50, 60"
+    }
+    sw2 -- desktop: {
+      style.stroke: ${c.home}
+      source-arrowhead.label: "ether3"
+    }
+    sw3 -- desktop3: {
+      style.stroke: ${c.admin}
+      source-arrowhead.label: "eth1/3/1"
+    }
+    sw3 -- jetkvm: {
+      style.stroke: ${c.mgmt}
+      source-arrowhead.label: "eth1/3/7"
+    }
+
+    # ---------------------------------------------------------------- wireless
+    iot: IOT\n(bulbs, sensors, ...)
+    devices: Home devices\n(Phone, Laptop, ...)
+    guest: Guest devices\n(Phone, Laptop)
+
+    ap1 -- iot: {
+      style.stroke: ${c.iot}
+      style.stroke-dash: 4
+    }
+    ap1 -- devices: {
+      style.stroke: ${c.home}
+      style.stroke-dash: 4
+    }
+    ap1 -- guest: {
+      style.stroke: ${c.guest}
+      style.stroke-dash: 4
+    }
+  }
+}

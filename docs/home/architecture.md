@@ -4,7 +4,7 @@
 
 I'm running my own AS for my IPv6 stack registered as [AS212510](https://as212510.net)
 
-- [Openfactory](https://www.openfactory.net/) free BGP Tunnel, thanks to them :heart:
+- [FreeTransit](https://freetransit.net/) free BGP Tunnel, thanks to them :heart:
 - [iFog](https://bgptunnel.com/) free BGP Tunnel, thanks to them :heart:
 
 ### Domains
@@ -19,5 +19,5 @@ I'm running my own AS for my IPv6 stack registered as [AS212510](https://as21251
 - [Hurricane Electric](https://www.he.net/) for secondary DNS
 - [Proton](https://proton.me/en) for emails and VPN
 
-![Homelab diagram](../assets/architecture_light.png#only-light){ loading=lazy }
-![Homelab diagram](../assets/architecture_dark.png#only-dark){ loading=lazy }
+[![Homelab diagram](../assets/diagrams/architecture_light.svg#only-light){ loading=lazy }](../assets/diagrams/architecture_light.svg#only-light){ target=_blank }
+[![Homelab diagram](../assets/diagrams/architecture_dark.svg#only-dark){ loading=lazy }](../assets/diagrams/architecture_dark.svg#only-dark){ target=_blank }

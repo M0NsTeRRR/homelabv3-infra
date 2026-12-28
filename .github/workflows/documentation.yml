@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - docs/**
+      - diagrams/**
       - mkdocs.yml
       - .github/workflows/documentation.yml
 permissions: {}
@@ -27,6 +28,12 @@ jobs:
 
       - name: Install the project
         run: uv sync --extra documentation
+
+      - name: Install D2
+        uses: d2lang/setup-d2@v1.0.0
+
+      - name: Build diagrams
+        run: bash diagrams/build-diagrams.sh
 
       - name: Build documentation
         run: uv run zensical build --clean
