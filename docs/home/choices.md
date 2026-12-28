@@ -11,7 +11,7 @@ On this page, I will explain some choices I made as an F.A.Q
 ### Why did I choose T-bao MN58U as a server ?
 
 I've replaced my old servers (R320, Homemade with R7 2700) to reduce electricity costs.
-This server uses only 15W to operate. It is small and doesn't make any noises, and it still has a pretty decent processor with 32Gb RAM.
+This server uses only 15W to operate. It is small and doesn't make any noises, and it still has a pretty decent processor with 64Gb RAM.
 
 ### Why I'm using cloud european services ?
 
