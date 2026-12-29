@@ -17,6 +17,7 @@ interfaces:
     vlan_tags:
       - 10
       - 20
+      - 70
 
 dns:
   hostname: "server1"

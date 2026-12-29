@@ -46,6 +46,11 @@ monitor02:
     value: "192.168.50.121"
   - type: AAAA
     value: "2a0c:b641:02c0:150::121"
+mr5u:
+  - type: A
+    value: "192.168.70.3"
+  - type: AAAA
+    value: "2a0c:b641:02c0:170::3"
 nas:
   - type: A
     value: "192.168.50.41"
