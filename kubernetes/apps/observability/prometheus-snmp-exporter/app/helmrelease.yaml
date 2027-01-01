@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 9.22.0
-        digest: sha256:d96ae8f1246043fd61fa0b03a03e621e8fbe1810d47804d59e820b9da0762825
+        tag: 9.22.2
+        digest: sha256:220955c8b3d9e153a935f4e4f8432e0c3b149218d096b142f259b0b30b70ce43
       url: oci://ghcr.io/prometheus-community/charts/prometheus-snmp-exporter
   interval: 1h
   values:
