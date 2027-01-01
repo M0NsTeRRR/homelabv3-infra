@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 9.2.0
-        digest: sha256:c249c55ca5f79e9fd908ccafe9eb90503db05b851cea7a1a15af2d827f12a3e7
+        tag: 9.4.0
+        digest: sha256:31bc9d89d579951be7d8be67c051abe41243cb784c62ecc2d5cfcf4c06559883
       url: oci://ghcr.io/recyclarr/charts/recyclarr
   interval: 1h
   values:
