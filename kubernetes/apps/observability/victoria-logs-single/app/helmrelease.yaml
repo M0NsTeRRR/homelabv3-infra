@@ -10,8 +10,8 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.13.15
-        digest: sha256:d594335b1378e99cf773c84412dccc55e0cf1754fe2846d2ec85030f31721670
+        tag: 0.13.16
+        digest: sha256:b22e241629afb5d0040092c27b1cae6ded47a30570a7087307f56b30c9ceff8f
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
       verify:
         provider: cosign
