@@ -758,7 +758,7 @@ requires-dist = [
     { name = "jsonpatch", marker = "extra == 'ansible'", specifier = "~=1.33" },
     { name = "kubernetes", marker = "extra == 'ansible'", specifier = "~=37.0.1" },
     { name = "netaddr", marker = "extra == 'ansible'", specifier = "~=1.3.0" },
-    { name = "octodns", marker = "extra == 'octodns'", specifier = "~=1.22.0" },
+    { name = "octodns", marker = "extra == 'octodns'", specifier = "~=1.23.0" },
     { name = "octodns-infomaniak", marker = "extra == 'octodns'", specifier = "~=0.1.6" },
     { name = "octodns-mikrotik", marker = "extra == 'octodns'", specifier = "~=0.1.2" },
     { name = "passlib", marker = "extra == 'ansible'", specifier = "~=1.9.5" },
@@ -1125,7 +1125,7 @@ wheels = [
 
 [[package]]
 name = "octodns"
-version = "1.22.0"
+version = "1.23.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dnspython" },
@@ -1135,9 +1135,9 @@ dependencies = [
     { name = "python-dateutil" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/dc/7459cfb9f3bf85aa541b1b3283f0d9749e82be3d70b03129409b72b4f0e2/octodns-1.22.0.tar.gz", hash = "sha256:b880ece209a19f33edc05ec13db55abee844e4a851978a19c48b4e3ef317bbf0", size = 1046974, upload-time = "2026-08-15T20:51:08.161Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/40/6c/32721a7c5ace83b257b52bf474a3fee2e401436ad5495032229dd8140c0e/octodns-1.23.0.tar.gz", hash = "sha256:d53964aa01d90f3185b25171b008fa51f470f9d77ecf731efdc761fe5ee88437", size = 1083308, upload-time = "2026-12-26T22:06:32.524Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/99/b9f024a5fdd12088d975b6828f143b429b41938019f119db371102ae015d/octodns-1.22.0-py3-none-any.whl", hash = "sha256:dfb7b529ec4e9eb2c08a03af15e8e48d7a67ffda7b930beccf7203e64018cad8", size = 165520, upload-time = "2026-08-15T20:51:06.622Z" },
+    { url = "https://files.pythonhosted.org/packages/08/e1/8df531c1d7e5372c32cfbd165bf8b664e940ac6ffbce9a08fd22c0bb4143/octodns-1.23.0-py3-none-any.whl", hash = "sha256:a744750e12874eefdc89be80ef379a7f887df34d4321a725ad89974c9f8ff720", size = 177464, upload-time = "2026-12-26T22:06:29.45Z" },
 ]
 
 [[package]]
