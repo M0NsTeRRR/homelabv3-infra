@@ -16,7 +16,7 @@ workflows:
         - 'd2lang/setup-d2@v1.0.0'
     '.github/workflows/kubernetes-lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'home-operations/flate@v0.8.2'
+        - 'home-operations/flate@v0.8.3'
     '.github/workflows/octodns.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
@@ -66,9 +66,9 @@ dependencies:
         commit: 'sha1-225acc6be5fbc727f47706f3743327cf17745c7a'
         owner_id: 242104691
         repo_id: 1473348192
-    'home-operations/flate@v0.8.2':
-        ref: 'v0.8.2'
-        commit: 'sha1-618e44b5785f81a16f64217f0323f0934d638580'
+    'home-operations/flate@v0.8.3':
+        ref: 'v0.8.3'
+        commit: 'sha1-90cd40f400e6c81eda8aaac2be9766e9181790fc'
         owner_id: 152294696
         repo_id: 1246047993
         uses:
